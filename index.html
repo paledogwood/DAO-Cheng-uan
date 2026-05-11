@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>澄观 | 生辰八字分析</title>
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --paper-deep: #eee9dd;
+      --ink: #191715;
+      --muted: #686058;
+      --hair: rgba(25, 23, 21, .14);
+      --seal: #9e2f24;
+      --moss: #50624d;
+      --mineral: #6f817d;
+      --gold: #b08a42;
+      --white: rgba(255,255,255,.62);
+      --shadow: 0 24px 80px rgba(28, 24, 18, .08);
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(25,23,21,.035) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(0deg, rgba(25,23,21,.025) 1px, transparent 1px) 0 0 / 72px 72px,
+        radial-gradient(circle at 20% 8%, rgba(176, 138, 66, .08), transparent 34%),
+        var(--paper);
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background-image:
+        repeating-linear-gradient(92deg, rgba(25,23,21,.018) 0, rgba(25,23,21,.018) 1px, transparent 1px, transparent 8px);
+      mix-blend-mode: multiply;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      min-height: 82vh;
+      display: grid;
+      align-items: center;
+      padding: 42px 0 28px;
+      position: relative;
+    }
+
+    nav {
+      position: fixed;
+      z-index: 10;
+      top: 18px;
+      left: 50%;
+      width: min(1180px, calc(100% - 40px));
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      color: rgba(25, 23, 21, .72);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      letter-spacing: .08em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border: 1px solid var(--ink);
+      display: grid;
+      place-items: center;
+      color: var(--seal);
+      font-family: "Songti SC", "STSong", serif;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--ink);
+    }
+
+    .hero-copy {
+      padding-top: 34px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 54px;
+      height: 1px;
+      background: var(--ink);
+      opacity: .42;
+    }
+
+    h1 {
+      margin: 42px 0 28px;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-size: clamp(62px, 12vw, 154px);
+      line-height: .86;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      font-size: clamp(18px, 2.1vw, 25px);
+      line-height: 1.75;
+      color: #3b3732;
+      font-family: "Songti SC", "STSong", serif;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 42px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .ghost-link {
+      appearance: none;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, color .2s ease;
+      text-decoration: none;
+      min-height: 46px;
+    }
+
+    button:hover,
+    .ghost-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .ghost-link {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    main {
+      padding-bottom: 72px;
+    }
+
+    section {
+      padding: clamp(54px, 8vw, 104px) 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: clamp(24px, 7vw, 96px);
+      align-items: start;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      color: var(--seal);
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 1.08;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      max-width: 770px;
+    }
+
+    .pillar-diagram {
+      margin: 0 0 42px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .pillar-diagram-frame {
+      min-width: 760px;
+      aspect-ratio: 1905 / 826;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--hair);
+      background: rgba(255,255,255,.3);
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-diagram img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .concept-map {
+      border: 1px solid var(--hair);
+      background: rgba(255, 255, 255, .26);
+      box-shadow: var(--shadow);
+    }
+
+    .concept-flow {
+      display: grid;
+      grid-template-columns: minmax(180px, .74fr) minmax(360px, 1.42fr) minmax(220px, .92fr) minmax(180px, .74fr);
+      align-items: stretch;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .flow-card,
+    .interpret-card {
+      background: rgba(247,245,239,.84);
+      padding: 24px;
+      position: relative;
+    }
+
+    .flow-card {
+      border-right: 1px solid var(--hair);
+      min-height: 250px;
+    }
+
+    .flow-card:last-child {
+      border-right: 0;
+    }
+
+    .flow-card:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -11px;
+      width: 20px;
+      height: 1px;
+      background: rgba(25,23,21,.32);
+      z-index: 2;
+    }
+
+    .flow-card:not(:last-child)::before {
+      content: "";
+      position: absolute;
+      top: calc(50% - 4px);
+      right: -12px;
+      border-left: 7px solid rgba(25,23,21,.42);
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      z-index: 3;
+    }
+
+    .step-label {
+      display: block;
+      margin-bottom: 15px;
+      color: var(--seal);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .flow-card h3,
+    .interpret-card h3 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.1;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    .flow-card p,
+    .interpret-card p {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.82;
+      font-size: 14px;
+    }
+
+    .time-units {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .time-units span {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(25,23,21,.16);
+      background: rgba(255,255,255,.28);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 20px;
+    }
+
+    .mini-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .mini-pillar {
+      border: 1px solid rgba(25,23,21,.18);
+      background: rgba(255,255,255,.22);
+      text-align: center;
+    }
+
+    .mini-pillar strong {
+      display: block;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(25,23,21,.13);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 20px;
+      font-weight: 300;
+    }
+
+    .mini-pillar span {
+      display: block;
+      padding: 11px 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .stem-branch {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .stem-branch strong {
+      min-height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(25,23,21,.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,.28);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 26px;
+      font-weight: 300;
+    }
+
+    .stem-branch span {
+      color: var(--seal);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 22px;
+    }
+
+    .cycle-note {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-left: 2px solid rgba(158,47,36,.6);
+      background: rgba(158,47,36,.045);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.72;
+    }
+
+    .eight-chars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 26px;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 23px;
+      text-align: center;
+    }
+
+    .eight-chars span {
+      display: grid;
+      gap: 8px;
+      padding: 10px 8px;
+      border: 1px solid rgba(25,23,21,.16);
+      background: rgba(255,255,255,.26);
+    }
+
+    .eight-chars small {
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 17px;
+    }
+
+    .interpret-layer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--hair);
+    }
+
+    .interpret-card {
+      min-height: 210px;
+    }
+
+    .inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .token {
+      min-width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid rgba(25,23,21,.18);
+      border-radius: 999px;
+      font-family: "Songti SC", "STSong", serif;
+      background: rgba(255,255,255,.3);
+    }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: minmax(310px, 430px) 1fr;
+      gap: clamp(22px, 4vw, 54px);
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--hair);
+      background: rgba(255, 255, 255, .38);
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      padding: 28px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(25,23,21,.2);
+      border-radius: 0;
+      padding: 0 13px;
+      background: rgba(247,245,239,.72);
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(158,47,36,.08);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-panel button {
+      width: 100%;
+      margin-top: 6px;
+      border-radius: 0;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin: 16px 0 0;
+    }
+
+    .result-panel {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      min-height: 520px;
+    }
+
+    .result-top {
+      padding: 28px 28px 18px;
+      border-bottom: 1px solid var(--hair);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .result-title {
+      margin: 0;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 300;
+    }
+
+    .result-time {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: right;
+      line-height: 1.65;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .pillar {
+      min-height: 168px;
+      padding: 22px 18px;
+      border-right: 1px solid var(--hair);
+      display: grid;
+      gap: 9px;
+      align-content: center;
+      justify-items: center;
+    }
+
+    .pillar:last-child {
+      border-right: 0;
+    }
+
+    .pillar small {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .18em;
+    }
+
+    .pillar .chars {
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(44px, 6vw, 68px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .pillar .element {
+      color: var(--seal);
+      font-size: 13px;
+    }
+
+    .analysis {
+      padding: 26px 28px 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .reading {
+      border-left: 1px solid var(--hair);
+      padding-left: 18px;
+    }
+
+    .reading h3 {
+      margin: 0 0 10px;
+      font-family: "Songti SC", "STSong", serif;
+      font-weight: 300;
+      font-size: 24px;
+    }
+
+    .reading p,
+    .reading li {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .reading ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .element-bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 40px 1fr 28px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bar {
+      height: 7px;
+      background: rgba(25,23,21,.08);
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: var(--c);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: var(--hair);
+      border: 1px solid var(--hair);
+    }
+
+    .flow-step {
+      min-height: 185px;
+      background: rgba(247,245,239,.86);
+      padding: 24px;
+    }
+
+    .flow-step span {
+      color: var(--seal);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .flow-step h3 {
+      margin: 18px 0 12px;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 28px;
+      font-weight: 300;
+    }
+
+    .flow-step p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--hair);
+      padding: 30px 0 46px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .empty-state {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state strong {
+      display: block;
+      color: var(--ink);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 36px;
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1040px) {
+      .concept-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-card {
+        border-right: 0;
+        border-bottom: 1px solid var(--hair);
+        min-height: auto;
+      }
+
+      .flow-card:last-child {
+        border-bottom: 0;
+      }
+
+      .flow-card:not(:last-child)::after {
+        top: auto;
+        right: auto;
+        bottom: -11px;
+        left: 50%;
+        width: 1px;
+        height: 20px;
+      }
+
+      .flow-card:not(:last-child)::before {
+        top: auto;
+        right: auto;
+        bottom: -12px;
+        left: calc(50% - 4px);
+        border-top: 7px solid rgba(25,23,21,.42);
+        border-left: 4px solid transparent;
+        border-right: 4px solid transparent;
+        border-bottom: 0;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .section-head,
+      .calculator {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding-top: 96px;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page,
+      nav {
+        width: min(100% - 24px, 1180px);
+      }
+
+      nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      h1 {
+        font-size: clamp(58px, 20vw, 94px);
+      }
+
+      .interpret-layer,
+      .flow,
+      .analysis,
+      .pillars,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-card,
+      .interpret-card {
+        padding: 22px;
+      }
+
+      .mini-pillars,
+      .eight-chars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stem-branch {
+        grid-template-columns: 1fr;
+        justify-items: stretch;
+      }
+
+      .stem-branch span {
+        text-align: center;
+      }
+
+      .pillar {
+        border-right: 0;
+        border-bottom: 1px solid var(--hair);
+      }
+
+      .pillar:last-child {
+        border-bottom: 0;
+      }
+
+      .result-top,
+      footer {
+        display: block;
+      }
+
+      .result-time {
+        text-align: left;
+        margin-top: 12px;
+      }
+
+    }
+  </style>
+</head>
+<body>
+  <nav aria-label="页面导航">
+    <div class="brand"><span class="brand-mark">澄</span><span>CHENG GUAN</span></div>
+    <div class="nav-links">
+      <a href="#concepts">概念</a>
+      <a href="#calculator">测算</a>
+      <a href="#method">方法</a>
+    </div>
+  </nav>
+
+  <header class="page">
+    <div class="hero-copy">
+      <div class="eyebrow">Daoist Calendar Reading</div>
+      <h1>澄观</h1>
+      <p class="subtitle">观察一个出生时刻在岁、月、日、时中的位置。页面把八字视作传统时间语言：可用来认识节律、性情倾向与五行结构，而非决定命运。</p>
+      <div class="hero-actions">
+        <a class="ghost-link" href="#calculator">输入出生时间</a>
+        <a class="ghost-link" href="#concepts">先看基础概念</a>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="page">
+    <section id="concepts">
+      <div class="section-head">
+        <div class="kicker">GLOSSARY</div>
+        <div>
+          <h2>先明其名，再看其象。</h2>
+          <p class="lead">八字分析先从名词的层级进入：出生时刻形成四柱，四柱由天干与地支组成，干支相遇构成甲子循环，五行则用来观察这一组时间符号的气质分布。</p>
+        </div>
+      </div>
+
+      <figure class="pillar-diagram" aria-label="四柱与八字关系图">
+        <div class="pillar-diagram-frame">
+          <img src="assets/four-pillars-relation.png" alt="出生年、出生月、出生日、出生时分别对应年柱、月柱、日柱、时柱；每柱由天干与地支组成，合为八个字。">
+        </div>
+      </figure>
+
+      <div class="concept-map" aria-label="八字概念层级流程">
+        <div class="concept-flow">
+          <article class="flow-card">
+            <span class="step-label">01 · TIME</span>
+            <h3>出生时间</h3>
+            <p>八字先从出生年、月、日、时这四个时间单位开始，不是单看一个符号。</p>
+            <div class="time-units" aria-label="出生时间单位">
+              <span>出生年</span>
+              <span>出生月</span>
+              <span>出生日</span>
+              <span>出生时</span>
+            </div>
+          </article>
+
+          <article class="flow-card">
+            <span class="step-label">02 · STRUCTURE</span>
+            <h3>四柱骨架</h3>
+            <p>四柱承接四个时间位置：年柱、月柱、日柱、时柱。它们是八字结构的骨架。</p>
+            <div class="mini-pillars" aria-label="年柱、月柱、日柱、时柱">
+              <div class="mini-pillar"><strong>年柱</strong><span>天干<br>地支</span></div>
+              <div class="mini-pillar"><strong>月柱</strong><span>天干<br>地支</span></div>
+              <div class="mini-pillar"><strong>日柱</strong><span>天干<br>地支</span></div>
+              <div class="mini-pillar"><strong>时柱</strong><span>天干<br>地支</span></div>
+            </div>
+          </article>
+
+          <article class="flow-card">
+            <span class="step-label">03 · PAIR</span>
+            <h3>干支组成</h3>
+            <p>每一柱都由一个天干和一个地支组成：天干为上字，地支为下字。</p>
+            <div class="stem-branch" aria-label="天干加地支">
+              <strong>天干</strong>
+              <span>+</span>
+              <strong>地支</strong>
+            </div>
+            <div class="cycle-note">十天干与十二地支同一步前进，直到第60步同时归位，称为一甲子。</div>
+          </article>
+
+          <article class="flow-card">
+            <span class="step-label">04 · RESULT</span>
+            <h3>四柱合为八字</h3>
+            <p>四柱各有一干一支，合在一起就是八个字；八字要把四个时间位置并置观察。</p>
+            <div class="eight-chars" aria-label="四柱合为八个字">
+              <span>干<small>支</small></span>
+              <span>干<small>支</small></span>
+              <span>干<small>支</small></span>
+              <span>干<small>支</small></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="interpret-layer" aria-label="八字分析语言与解读锚点">
+          <article class="interpret-card">
+            <span class="step-label">05 · LANGUAGE</span>
+            <h3>五行是分析语言</h3>
+            <p>木、火、土、金、水不是材料清单，而是描述生长、明亮、承载、收敛、流动的关系语言。八字分析常先看五行分布是否偏枯或偏盛。</p>
+            <div class="inline-list" aria-label="五行">
+              <span class="token">木</span><span class="token">火</span><span class="token">土</span><span class="token">金</span><span class="token">水</span>
+            </div>
+          </article>
+
+          <article class="interpret-card">
+            <span class="step-label">06 · ANCHOR</span>
+            <h3>日主 / 月令是解读锚点</h3>
+            <p>日主是日柱天干，用于观察自我表达与承受方式；月令是月柱地支，用于判断季节背景。两者共同帮助理解五行分布的语境。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="section-head">
+        <div class="kicker">TIME INPUT</div>
+        <div>
+          <h2>输入一个具体出生时刻，生成四柱与五行轮廓。</h2>
+          <p class="lead">此工具按公历日期和本地时间排盘，年柱以立春附近切换，月柱按节气月令近似切换。若用于正式命理研究，建议再用专业历书校对节气精确分钟。</p>
+        </div>
+      </div>
+
+      <div class="calculator">
+        <form class="panel form-panel" id="birthForm">
+          <div class="field">
+            <label for="name">称呼</label>
+            <input id="name" name="name" maxlength="18" placeholder="例如：清和">
+          </div>
+          <div class="field">
+            <label for="birthDate">出生日期</label>
+            <input id="birthDate" name="birthDate" type="date" required>
+          </div>
+          <div class="two-col">
+            <div class="field">
+              <label for="birthTime">出生时间</label>
+              <input id="birthTime" name="birthTime" type="time" required>
+            </div>
+            <div class="field">
+              <label for="gender">参考性别</label>
+              <select id="gender" name="gender">
+                <option value="none">不指定</option>
+                <option value="female">女</option>
+                <option value="male">男</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="place">出生地</label>
+            <input id="place" name="place" maxlength="24" placeholder="例如：杭州">
+          </div>
+          <button type="submit">测算八字</button>
+          <p class="note">说明：出生地目前用于记录，不做真太阳时换算。跨时区、夏令时和节气交界日，请以专业排盘为准。</p>
+        </form>
+
+        <div class="panel result-panel" id="resultPanel" aria-live="polite">
+          <div class="empty-state">
+            <div>
+              <strong>未入局</strong>
+              输入日期与具体时间后，这里会显示年、月、日、时四柱，以及一个克制的五行结构分析。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <div class="kicker">READING METHOD</div>
+        <div>
+          <h2>分析不是宣判，而是观察关系。</h2>
+          <p class="lead">页面的解读顺序从时间结构开始，到五行比例，再到日主与季节。它保留传统术语，也尽量把术语翻译成可理解的生活语言。</p>
+        </div>
+      </div>
+      <div class="flow">
+        <article class="flow-step">
+          <span>01</span>
+          <h3>定四柱</h3>
+          <p>把出生年、月、日、时分别转换为年柱、月柱、日柱、时柱，得到八个字。</p>
+        </article>
+        <article class="flow-step">
+          <span>02</span>
+          <h3>看日主</h3>
+          <p>日柱的天干常称日主，用来观察自我表达、行动方式与承受力。</p>
+        </article>
+        <article class="flow-step">
+          <span>03</span>
+          <h3>察月令</h3>
+          <p>月支代表季节背景，决定一局之气的温度、湿度和盛衰语境。</p>
+        </article>
+        <article class="flow-step">
+          <span>04</span>
+          <h3>衡五行</h3>
+          <p>统计木火土金水的显现，观察哪一类力量更旺，哪一类需要补足。</p>
+        </article>
+        <article class="flow-step">
+          <span>05</span>
+          <h3>取平衡</h3>
+          <p>把结果回到作息、职业偏好、关系节奏与自我修养，而非绝对吉凶。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page">
+    <div>澄观 · 生辰八字单页工具</div>
+    <div>以传统历法为灵感的文化分析，不替代专业建议或现实决策。</div>
+  </footer>
+
+  <script>
+    const stems = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+    const branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+    const elements = { 甲: "木", 乙: "木", 丙: "火", 丁: "火", 戊: "土", 己: "土", 庚: "金", 辛: "金", 壬: "水", 癸: "水",
+      子: "水", 丑: "土", 寅: "木", 卯: "木", 辰: "土", 巳: "火", 午: "火", 未: "土", 申: "金", 酉: "金", 戌: "土", 亥: "水" };
+    const elementColors = { 木: "#50624d", 火: "#9e2f24", 土: "#b08a42", 金: "#6f817d", 水: "#2f566e" };
+    const elementWords = {
+      木: "木主生发、规划与伸展。木气明显的人，常重视成长路径、秩序感和长期累积。",
+      火: "火主明朗、表达与照见。火气明显的人，通常反应快，重视热情、可见度和精神动力。",
+      土: "土主承载、稳定与转化。土气明显的人，容易承担事务，也需要留意不要过度消耗自己。",
+      金: "金主收敛、判断与边界。金气明显的人，常有标准感，适合处理规则、审美和决断。",
+      水: "水主流动、记忆与弹性。水气明显的人，感受力与适应力较强，也需要清晰的方向感。"
+    };
+    const monthTerms = [
+      { m: 1, d: 6, branch: "丑" }, { m: 2, d: 4, branch: "寅" }, { m: 3, d: 6, branch: "卯" },
+      { m: 4, d: 5, branch: "辰" }, { m: 5, d: 6, branch: "巳" }, { m: 6, d: 6, branch: "午" },
+      { m: 7, d: 7, branch: "未" }, { m: 8, d: 8, branch: "申" }, { m: 9, d: 8, branch: "酉" },
+      { m: 10, d: 8, branch: "戌" }, { m: 11, d: 7, branch: "亥" }, { m: 12, d: 7, branch: "子" }
+    ];
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function pillarFromIndex(index) {
+      return { stem: stems[mod(index, 10)], branch: branches[mod(index, 12)] };
+    }
+
+    function jdn(year, month, day) {
+      const a = Math.floor((14 - month) / 12);
+      const y = year + 4800 - a;
+      const m = month + 12 * a - 3;
+      return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+    }
+
+    function getYearPillar(date) {
+      const year = date.getFullYear();
+      const lichun = new Date(year, 1, 4, 0, 0);
+      const gzYear = date < lichun ? year - 1 : year;
+      return pillarFromIndex(gzYear - 1984);
+    }
+
+    function getMonthBranch(date) {
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      let current = "子";
+      for (const term of monthTerms) {
+        if (m > term.m || (m === term.m && d >= term.d)) current = term.branch;
+      }
+      return current;
+    }
+
+    function getMonthPillar(date, yearStem) {
+      const branch = getMonthBranch(date);
+      const monthNumberFromYin = mod(branches.indexOf(branch) - branches.indexOf("寅"), 12);
+      const startStemByYearStem = { 甲: 2, 己: 2, 乙: 4, 庚: 4, 丙: 6, 辛: 6, 丁: 8, 壬: 8, 戊: 0, 癸: 0 };
+      const stem = stems[mod(startStemByYearStem[yearStem] + monthNumberFromYin, 10)];
+      return { stem, branch };
+    }
+
+    function getDayPillar(date) {
+      const index = mod(jdn(date.getFullYear(), date.getMonth() + 1, date.getDate()) + 11, 60);
+      return pillarFromIndex(index);
+    }
+
+    function getHourPillar(date, dayStem) {
+      const hour = date.getHours();
+      const branchIndex = hour === 23 ? 0 : Math.floor((hour + 1) / 2) % 12;
+      const startStemByDayStem = { 甲: 0, 己: 0, 乙: 2, 庚: 2, 丙: 4, 辛: 4, 丁: 6, 壬: 6, 戊: 8, 癸: 8 };
+      return { stem: stems[mod(startStemByDayStem[dayStem] + branchIndex, 10)], branch: branches[branchIndex] };
+    }
+
+    function formatPillar(p) {
+      return `${p.stem}${p.branch}`;
+    }
+
+    function countElements(pillars) {
+      const counts = { 木: 0, 火: 0, 土: 0, 金: 0, 水: 0 };
+      pillars.forEach(p => {
+        counts[elements[p.stem]] += 1;
+        counts[elements[p.branch]] += 1;
+      });
+      return counts;
+    }
+
+    function strongest(counts) {
+      return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+    }
+
+    function weakest(counts) {
+      return Object.entries(counts).sort((a, b) => a[1] - b[1])[0][0];
+    }
+
+    function renderBars(counts) {
+      const max = Math.max(...Object.values(counts), 1);
+      return Object.entries(counts).map(([element, value]) => `
+        <div class="bar-row">
+          <span>${element}</span>
+          <div class="bar"><span style="--w:${Math.max(8, value / max * 100)}%;--c:${elementColors[element]}"></span></div>
+          <span>${value}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderResult(data) {
+      const { name, place, date, pillars, counts, gender } = data;
+      const dayMaster = pillars.day.stem;
+      const dominant = strongest(counts);
+      const subtle = weakest(counts);
+      const allPillars = [pillars.year, pillars.month, pillars.day, pillars.hour];
+      const title = name ? `${name}的四柱` : "四柱排盘";
+      const genderText = gender === "none" ? "未指定性别" : gender === "female" ? "女" : "男";
+      document.getElementById("resultPanel").innerHTML = `
+        <div class="result-top">
+          <h3 class="result-title">${title}</h3>
+          <div class="result-time">${date}<br>${place || "出生地未填写"} · ${genderText}</div>
+        </div>
+        <div class="pillars">
+          ${[
+            ["年柱", pillars.year], ["月柱", pillars.month], ["日柱", pillars.day], ["时柱", pillars.hour]
+          ].map(([label, pillar]) => `
+            <div class="pillar">
+              <small>${label}</small>
+              <div class="chars">${formatPillar(pillar)}</div>
+              <div class="element">${elements[pillar.stem]} · ${elements[pillar.branch]}</div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="analysis">
+          <div class="reading">
+            <h3>五行分布</h3>
+            <div class="element-bars">${renderBars(counts)}</div>
+            <p>此局以${dominant}气较显，${subtle}气较少。偏多之处可视为惯性与资源，偏少之处可视为需要被照看的能力。</p>
+          </div>
+          <div class="reading">
+            <h3>日主观察</h3>
+            <ul>
+              <li>日主为${dayMaster}${elements[dayMaster]}，可先从${elements[dayMaster]}的性情理解自我节奏。</li>
+              <li>${elementWords[elements[dayMaster]]}</li>
+              <li>月令为${pillars.month.branch}，它提供季节背景，会影响日主力量的舒展程度。</li>
+              <li>四柱合看为：${allPillars.map(formatPillar).join(" · ")}。</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function setDefaultDateTime() {
+      const dateInput = document.getElementById("birthDate");
+      const timeInput = document.getElementById("birthTime");
+      if (!dateInput.value) dateInput.value = "1996-02-19";
+      if (!timeInput.value) timeInput.value = "08:30";
+    }
+
+    document.getElementById("birthForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const birthDate = form.get("birthDate");
+      const birthTime = form.get("birthTime");
+      if (!birthDate || !birthTime) return;
+      const date = new Date(`${birthDate}T${birthTime}:00`);
+      const year = getYearPillar(date);
+      const month = getMonthPillar(date, year.stem);
+      const day = getDayPillar(date);
+      const hour = getHourPillar(date, day.stem);
+      const pillars = { year, month, day, hour };
+      renderResult({
+        name: form.get("name").trim(),
+        place: form.get("place").trim(),
+        gender: form.get("gender"),
+        date: `${birthDate} ${birthTime}`,
+        pillars,
+        counts: countElements([year, month, day, hour])
+      });
+    });
+
+    setDefaultDateTime();
+  </script>
+</body>
+</html>

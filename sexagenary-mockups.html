@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双环相遇式 · 六十甲子小样</title>
+  <style>
+    :root {
+      --paper: #f7f5ef;
+      --ink: #191715;
+      --muted: #686058;
+      --hair: rgba(25, 23, 21, .14);
+      --seal: #9e2f24;
+      --moss: #50624d;
+      --gold: #b08a42;
+      --shadow: 0 26px 80px rgba(28, 24, 18, .08);
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(25,23,21,.032) 1px, transparent 1px) 0 0 / 72px 72px,
+        linear-gradient(0deg, rgba(25,23,21,.024) 1px, transparent 1px) 0 0 / 72px 72px,
+        radial-gradient(circle at 16% 8%, rgba(176,138,66,.09), transparent 32%),
+        var(--paper);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .34;
+      background-image: repeating-linear-gradient(92deg, rgba(25,23,21,.018) 0, rgba(25,23,21,.018) 1px, transparent 1px, transparent 8px);
+      mix-blend-mode: multiply;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 28px));
+      margin: 0 auto;
+      position: relative;
+    }
+
+    main {
+      min-height: 100vh;
+      padding: clamp(28px, 5vw, 64px) 0;
+      display: grid;
+      grid-template-columns: minmax(380px, .92fr) minmax(360px, .72fr);
+      gap: clamp(30px, 6vw, 86px);
+      align-items: center;
+    }
+
+    .copy {
+      align-self: start;
+      padding-top: clamp(0px, 3vw, 28px);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-size: clamp(46px, 5.7vw, 78px);
+      line-height: 1.12;
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin: 30px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 2.1vw, 27px);
+      line-height: 1.85;
+      font-weight: 600;
+    }
+
+    .progress {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: auto minmax(160px, 1fr) auto;
+      gap: 22px;
+      align-items: center;
+      color: var(--muted);
+      font-size: clamp(18px, 2vw, 25px);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .track {
+      height: 3px;
+      background: rgba(25,23,21,.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .track::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: scaleX(var(--progress, 0));
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--moss), var(--gold), var(--seal));
+      transition: transform .18s ease;
+    }
+
+    .step-now {
+      margin-top: 22px;
+      color: var(--seal);
+      font-family: "Songti SC", "STSong", serif;
+      font-size: clamp(28px, 3.6vw, 48px);
+      line-height: 1.2;
+      font-weight: 300;
+    }
+
+    .stage {
+      display: grid;
+      place-items: center;
+    }
+
+    .dial {
+      width: min(100%, 580px);
+      aspect-ratio: 1;
+      position: relative;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(247,245,239,.94) 0 20%, transparent 20.3%),
+        radial-gradient(circle, transparent 0 36%, rgba(25,23,21,.14) 36.2% 36.6%, transparent 36.8%),
+        radial-gradient(circle, transparent 0 61%, rgba(25,23,21,.12) 61.2% 61.6%, transparent 61.8%),
+        conic-gradient(from -90deg, rgba(80,98,77,.12), rgba(176,138,66,.10), rgba(158,47,36,.06), rgba(80,98,77,.12));
+      box-shadow: inset 0 0 0 1px rgba(25,23,21,.08), var(--shadow);
+      --outer-spin: 0deg;
+      --inner-spin: 0deg;
+    }
+
+    .dial::before,
+    .dial::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .dial::before {
+      inset: 7%;
+      border: 1px solid rgba(25,23,21,.16);
+    }
+
+    .dial::after {
+      inset: 24%;
+      border: 1px solid rgba(25,23,21,.13);
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+    }
+
+    .glyph {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 42px;
+      height: 42px;
+      margin: -21px 0 0 -21px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .outer .glyph {
+      color: rgba(25,23,21,.74);
+      font-size: clamp(19px, 2vw, 25px);
+      transform: rotate(calc(var(--angle) + var(--outer-spin))) translateY(-252px) rotate(calc(-1 * (var(--angle) + var(--outer-spin))));
+    }
+
+    .inner .glyph {
+      color: rgba(80,98,77,.9);
+      font-size: clamp(23px, 2.5vw, 32px);
+      transform: rotate(calc(var(--angle) + var(--inner-spin))) translateY(-164px) rotate(calc(-1 * (var(--angle) + var(--inner-spin))));
+    }
+
+    .center {
+      position: absolute;
+      inset: 34%;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(247,245,239,.82);
+      border: 1px solid rgba(25,23,21,.15);
+      box-shadow: inset 0 0 0 10px rgba(255,255,255,.22);
+      color: var(--seal);
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+      font-size: clamp(46px, 6vw, 82px);
+      font-weight: 300;
+      letter-spacing: 0;
+    }
+
+    @media (max-width: 920px) {
+      main {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .copy {
+        padding-top: 0;
+      }
+
+      .stage {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding: 24px 0 42px;
+        gap: 26px;
+      }
+
+      .dial {
+        width: min(100%, 360px);
+      }
+
+      .outer .glyph {
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        transform: rotate(calc(var(--angle) + var(--outer-spin))) translateY(-154px) rotate(calc(-1 * (var(--angle) + var(--outer-spin))));
+      }
+
+      .inner .glyph {
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        transform: rotate(calc(var(--angle) + var(--inner-spin))) translateY(-102px) rotate(calc(-1 * (var(--angle) + var(--inner-spin))));
+      }
+
+      .center {
+        inset: 31%;
+      }
+
+      .progress {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="copy" aria-label="双环相遇解释">
+      <h1>两个不同长度的圆，同时回到同一个起点。</h1>
+      <p class="lead">外圈十二地支、内圈十天干从甲子同时出发。每前进一步，就生成一个新的干支配对；直到第60步，十干刚好走完六圈，十二支刚好走完五圈，两圈一起归位。</p>
+      <div class="progress" aria-label="六十甲子动画进度">
+        <span>第 01 步 · 甲子</span>
+        <span class="track" id="track"></span>
+        <span>第 60 步 · 癸亥</span>
+      </div>
+      <div class="step-now" id="stepNow">归位 · 甲子</div>
+    </section>
+
+    <section class="stage" aria-label="天干地支双环动画">
+      <div class="dial" id="dial">
+        <div class="ring outer" id="branchRing"></div>
+        <div class="ring inner" id="stemRing"></div>
+        <div class="center">甲子</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const stems = ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸"];
+    const branches = ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"];
+    const dial = document.getElementById("dial");
+    const stemRing = document.getElementById("stemRing");
+    const branchRing = document.getElementById("branchRing");
+    const track = document.getElementById("track");
+    const stepNow = document.getElementById("stepNow");
+    let step = 0;
+    let timer = null;
+
+    function renderRing(container, items) {
+      container.innerHTML = items.map((item, index) => {
+        const angle = index * (360 / items.length);
+        return `<span class="glyph" style="--angle:${angle}deg">${item}</span>`;
+      }).join("");
+    }
+
+    function pairForStep(value) {
+      if (value === 0 || value === 60) return "甲子";
+      const index = value - 1;
+      return `${stems[index % stems.length]}${branches[index % branches.length]}`;
+    }
+
+    function delayForStep(value) {
+      if (value < 55) return 115;
+      return [180, 260, 380, 560, 820, 1250][value - 55] || 115;
+    }
+
+    function update() {
+      const progress = step / 60;
+      dial.style.setProperty("--inner-spin", `${step * 36}deg`);
+      dial.style.setProperty("--outer-spin", `${step * 30}deg`);
+      track.style.setProperty("--progress", progress);
+      const label = step === 60 ? "归位" : `第 ${String(Math.max(step, 1)).padStart(2, "0")} 步`;
+      stepNow.textContent = `${label} · ${pairForStep(step)}`;
+    }
+
+    function advance() {
+      step += 1;
+      if (step > 60) step = 0;
+      update();
+      const pause = step === 60 ? 1700 : delayForStep(step);
+      timer = window.setTimeout(advance, pause);
+    }
+
+    renderRing(stemRing, stems);
+    renderRing(branchRing, branches);
+    update();
+    timer = window.setTimeout(advance, 700);
+  </script>
+</body>
+</html>
